@@ -1,0 +1,25 @@
+name: sai-genai-accelerator
+services:
+  phoenix:
+    image: arizephoenix/phoenix:version-11.10.1
+    ports:
+      - 6006:6006
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import requests; import sys; sys.exit(0) if requests.get('http://localhost:6006/readyz').status_code == 200 else sys.exit(1)",
+        ]
+      interval: 1s
+      timeout: 10s
+      retries: 120
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - '5432:5432'
